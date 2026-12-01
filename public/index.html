@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareDental • Specialized Dental Clinic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+<header class="header-main">
+    <nav class="nav-container">
+        <a href="#" class="brand-logo nav-brand" onclick="showSection('home'); return false;">
+            <svg viewBox="0 0 24 24" class="pulse-animation" style="width:32px;height:32px;fill:var(--primary-color);">
+                <path d="M18.66 3.5c-1.42 0-2.67.62-3.55 1.6-.88-.98-2.13-1.6-3.55-1.6-2.58 0-4.66 2.08-4.66 4.66 0 1.94.75 3.55 1.9 4.88.94 1.1 1.7 2.45 2.15 3.96.4 1.34.8 3.5 1.45 4.5.65-1 1.05-3.16 1.45-4.5.45-1.51 1.21-2.86 2.15-3.96 1.15-1.33 1.9-2.94 1.9-4.88 0-2.58-2.08-4.66-4.66-4.66z"/>
+            </svg>
+            <span>CareDental</span>
+        </a>
+        <ul class="nav-menu">
+            <li class="nav-list-item"><a href="#" class="nav-link nav-link--home" data-section="home">Home</a></li>
+            <li class="nav-list-item"><a href="#" class="nav-link nav-link--doctors" data-section="doctors">Dentists</a></li>
+            <li class="nav-list-item"><a href="#" class="nav-link nav-link--schedule" data-section="schedule">Schedule</a></li>
+            <li class="nav-list-item"><a href="#" class="nav-link nav-link--booking" data-section="booking">Book Appointment</a></li>
+            <li class="nav-list-item"><a href="#" class="nav-link nav-link--appointments" data-section="appointments">My Appointments</a></li>
+            <li class="nav-list-item"><a href="#" class="nav-link nav-link--about" data-section="about">About Us</a></li>
+            <li class="nav-list-item"><a href="#" class="nav-link nav-link--contact" data-section="contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#" class="btn btn-primary btn-sm nav-book-button" onclick="showSection('booking'); return false;">Book Now 🦷</a>
+        </div>
+    </nav>
+</header>
+
+<div class="top-bar">
+    <div class="top-bar-contact">
+        <span>📞 Call Us: <strong>+20 555555555</strong></span>
+        <span>📍 Elbostan , Dalangat city</span>
+        <span>⏰ Sat–Thu: 10 AM–10 PM | Fri: 2 PM–9 PM</span>
+    </div>
+    <div>
+        <span class="emergency-badge flash-animation">🦷 24/7 Emergency</span>
+    </div>
+</div>
+<section id="sec-home" class="page-section page-section--home">
+    <main class="container">
+        <section class="hero-section home-hero fade-in">
+            <div class="hero-content">
+                <h1 class="hero-title">Your Healthy, Confident Smile Starts at CareDental</h1>
+                <p class="hero-subtitle">Advanced 3D digital scanning, painless root canal therapy, and aesthetic dental implants.</p>
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary" onclick="showSection('booking'); return false;">Book an Appointment 📅</a>
+                    <a href="#" class="btn btn-outline" onclick="showSection('doctors'); return false;">Meet Our Dentists 👨‍⚕️</a>
+                    <button id="btn-quick-search" class="btn btn-secondary">Quick Search 🔍</button>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                <img src="images/INTERFACE (2).jpeg" alt="Dental Clinic" class="hero-image">
+                <canvas id="ecg-canvas" class="hero-canvas" width="480" height="120"
+                        aria-label="Animated heartbeat line">Your browser does not support Canvas.</canvas>
+            </div>
+        </section>
+
+        <section class="home-services-section" style="margin-top:50px;">
+            <div style="text-align:center;margin-bottom:30px;">
+                <h2 style="font-size:1.8rem;color:var(--primary-color);">Our Specialized Dental Services</h2>
+                <p style="color:var(--text-secondary);">Comprehensive oral healthcare meeting international sterilization standards</p>
+            </div>
+            <div class="grid-cards services-grid">
+                <div class="card card-hover-effect">
+                    <img src="images/brases.jpeg" alt="Orthodontics and braces" class="card-image">
+                    <h3 class="card-title">Orthodontics &amp; Braces</h3>
+                    <p class="card-desc">Clear aligners and metal braces for teeth straightening and jaw alignment.</p>
+                    <a href="#" class="btn btn-outline btn-sm" onclick="goToBooking(1); return false;">Book Ortho 📅</a>
+                </div>
+                <div class="card card-hover-effect">
+                    <img src="images/implants.jpeg" alt="Dental implants" class="card-image">
+                    <h3 class="card-title">Dental Implants &amp; Surgery</h3>
+                    <p class="card-desc">Permanent tooth replacement with premium titanium implants and dental surgery.</p>
+                    <a href="#" class="btn btn-outline btn-sm" onclick="goToBooking(2); return false;">Book Implants 📅</a>
+                </div>
+                <div class="card card-hover-effect">
+                    <img src="images/clean.jpeg" alt="Root canal treatment" class="card-image">
+                    <h3 class="card-title">Endodontics &amp; Root Canal</h3>
+                    <p class="card-desc">Root canal treatment using modern dental equipment.</p>
+                    <a href="#" class="btn btn-outline btn-sm" onclick="goToBooking(3); return false;">Book Root Canal 📅</a>
+                </div>
+                <div class="card card-hover-effect">
+                    <img src="images/whitening.jpeg" alt="Teeth whitening" class="card-image">
+                    <h3 class="card-title">Cosmetics &amp; Whitening</h3>
+                    <p class="card-desc">Teeth whitening, veneers, and cosmetic dental treatments.</p>
+                    <a href="#" class="btn btn-outline btn-sm" onclick="goToBooking(4); return false;">Book Cosmetics 📅</a>
+                </div>
+                <div class="card card-hover-effect">
+                    <img src="images/pediatric.jpeg" alt="Child smiling at the dentist" class="card-image">
+                    <h3 class="card-title">Pediatric Dentistry</h3>
+                    <p class="card-desc">Friendly dental care for children and preventive treatments.</p>
+                    <a href="#" class="btn btn-outline btn-sm" onclick="goToBooking(5); return false;">Book Pediatric 📅</a>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="clinic-gallery-section" aria-labelledby="clinic-gallery-title">
+            <div class="section-heading">
+                <h2 id="clinic-gallery-title">A Closer Look at CareDental</h2>
+                <p>Modern spaces and thoughtful care designed around every smile.</p>
+            </div>
+            <div class="clinic-gallery">
+                <figure class="clinic-gallery-card clinic-gallery-card--large">
+                    <img src="https://www.smileinndentalclinics.com/premium_interior.png"
+                         alt="Modern dental treatment room with a patient chair and clinical equipment"
+                         loading="lazy">
+                    <figcaption>Modern treatment rooms</figcaption>
+                </figure>
+                <figure class="clinic-gallery-card">
+                    <img src="https://www.suratdentalclinic.com/images/hero.png"
+                         alt="Dentist providing care in a bright, modern dental clinic"
+                         loading="lazy">
+                    <figcaption>Professional dental care</figcaption>
+                </figure>
+                <figure class="clinic-gallery-card">
+                    <img src="https://shellharbourroaddentists.hlth.au/site-assets/images/content-image-3-5.webp"
+                         alt="Dental team working together during a patient appointment"
+                         loading="lazy">
+                    <figcaption>Care from our dental team</figcaption>
+                </figure>
+            </div>
+            <p class="media-note">Images are loaded from their original websites and require an internet connection.</p>
+        </section>
+
+    </main>
+
+    <footer class="footer-main">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>About CareDental</h4>
+                <p style="font-size:0.9rem;line-height:1.8;">A Full-Stack JavaScript dental clinic booking website built for the CS 210 Web Programming Course.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showSection('home'); return false;">Home</a></li>
+                    <li><a href="#" onclick="showSection('doctors'); return false;">Dentists</a></li>
+                    <li><a href="#" onclick="showSection('schedule'); return false;">Schedule</a></li>
+                    <li><a href="#" onclick="showSection('booking'); return false;">Book Appointment</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Working Hours</h4>
+                <p style="font-size:0.9rem;">Sat–Thu: 10:00 AM – 10:00 PM</p>
+                <p style="font-size:0.9rem;">Friday: 2:00 PM – 9:00 PM</p>
+                <p style="font-size:0.9rem;color:#38bdf8;">24/7 Dental Emergency</p>
+            </div>
+        </div>
+        <div class="footer-bottom">All rights reserved &copy; 2026 CareDental Clinic • CS 210 Web Programming</div>
+    </footer>
+</section>
+
+<section id="sec-doctors" class="page-section page-section--doctors" style="display:none;">
+    <main class="container">
+        <div style="text-align:center;margin-bottom:30px;">
+            <h1 style="font-size:2.2rem;color:var(--primary-color);">Our Dental Surgeons &amp; Specialists</h1>
+            <p style="color:var(--text-secondary);max-width:650px;margin:0 auto;">Filter dentists by specialty using AJAX without reloading the page.</p>
+        </div>
+        <div class="doctor-tools">
+            <div class="doctor-filter">
+                <label for="filter-specialty">Filter by Specialty:</label>
+                <select id="filter-specialty" class="form-control">
+                    <option value="">All Specialties</option>
+                </select>
+            </div>
+            <button id="btn-prompt-search" class="btn btn-secondary" type="button">🔍 Quick Search</button>
+        </div>
+        <div id="loading-spinner" style="text-align:center;padding:40px;display:none;">
+            <div class="spinner"></div>
+            <p style="margin-top:10px;color:var(--text-secondary);">Loading via AJAX...</p>
+        </div>
+        <div id="doctors-container" class="grid-cards"></div>
+    </main>
+    <footer class="footer-main">
+        <div class="footer-bottom">All rights reserved &copy; 2026 CareDental Clinic • CS 210 Web Programming</div>
+    </footer>
+</section>
+
+<section id="sec-schedule" class="page-section page-section--schedule" style="display:none;">
+    <main class="container">
+        <div style="text-align:center;margin-bottom:30px;">
+            <h1 style="font-size:2.2rem;color:var(--primary-color);">Weekly Clinic &amp; Doctor Shift Schedule</h1>
+            <p style="color:var(--text-secondary);max-width:650px;margin:0 auto;">HTML table using thead, tbody, tfoot, rowspan, and colspan.</p>
+        </div>
+        <div class="table-responsive">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Specialty</th>
+                        <th rowspan="2">Attending Dentist</th>
+                        <th rowspan="2">Room</th>
+                        <th colspan="2">Morning Shift (10:00 AM – 04:00 PM)</th>
+                        <th colspan="2">Evening Shift (04:30 PM – 10:00 PM)</th>
+                    </tr>
+                    <tr>
+                        <th>Days</th><th>Fee</th>
+                        <th>Days</th><th>Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2" style="font-weight:bold;">Orthodontics &amp; Braces</td>
+                        <td>Dr. Ahmed El-Sherif</td><td>Room 101</td>
+                        <td>Sat, Mon</td><td>250 EGP</td>
+                        <td>Wednesday</td><td>250 EGP</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Noha Abdel-Salam</td><td>Room 102</td>
+                        <td>Sun, Tue</td><td>220 EGP</td>
+                        <td>Thursday</td><td>220 EGP</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="font-weight:bold;">Dental Implants &amp; Surgery</td>
+                        <td>Dr. Sara Abdel-Moneim</td><td>Room 201</td>
+                        <td colspan="2">Reserved for Surgical Implants</td>
+                        <td>Sun, Tue, Thu</td><td>300 EGP</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Hazem El-Kady</td><td>Room 202</td>
+                        <td>Sat, Mon</td><td>280 EGP</td>
+                        <td>Wednesday</td><td>280 EGP</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="font-weight:bold;">Endodontics (Root Canal)</td>
+                        <td>Dr. Tarek Mahmoud</td><td>Room 301</td>
+                        <td>Mon, Fri</td><td>200 EGP</td>
+                        <td>Wednesday</td><td>200 EGP</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Rania Farouk</td><td>Room 302</td>
+                        <td>Sat, Sun</td><td>190 EGP</td>
+                        <td>Tuesday</td><td>190 EGP</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="font-weight:bold;">Cosmetic Dentistry &amp; Veneers</td>
+                        <td>Dr. Mariam Khaled</td><td>Room 401</td>
+                        <td>Sat, Sun</td><td>220 EGP</td>
+                        <td>Tuesday</td><td>220 EGP</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Karim Samy</td><td>Room 402</td>
+                        <td>Mon, Wed</td><td>240 EGP</td>
+                        <td>Thursday</td><td>240 EGP</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="font-weight:bold;">Pediatric Dentistry</td>
+                        <td>Dr. Youssef Ibrahim</td><td>Room 501</td>
+                        <td>Sat, Mon</td><td>180 EGP</td>
+                        <td>Thursday</td><td>180 EGP</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Dina Salah</td><td>Room 502</td>
+                        <td>Sun, Tue</td><td>190 EGP</td>
+                        <td>Wednesday</td><td>190 EGP</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Important Notice:</td>
+                        <td colspan="4">Emergency care &amp; panoramic X-ray suite open daily with on-duty surgeons</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div style="text-align:center;margin-top:30px;">
+            <a href="#" class="btn btn-primary" onclick="showSection('booking'); return false;">Book Your Checkup Now 🦷</a>
+        </div>
+    </main>
+    <footer class="footer-main">
+        <div class="footer-bottom">All rights reserved &copy; 2026 CareDental Clinic • CS 210 Web Programming</div>
+    </footer>
+</section>
+
+<section id="sec-booking" class="page-section page-section--booking" style="display:none;">
+    <main class="container">
+        <div style="text-align:center;margin-bottom:30px;">
+            <h1 style="font-size:2.2rem;color:var(--primary-color);">Online Dental Booking Form</h1>
+            <p style="color:var(--text-secondary);max-width:650px;margin:0 auto;">Regex validation, AJAX doctor selection, and instant fee calculation.</p>
+        </div>
+        <div class="booking-steps">
+            <span>1. Choose department</span>
+            <span>2. Select dentist</span>
+            <span>3. Choose date and time</span>
+            <span>4. Enter your details</span>
+        </div>
+        <div class="form-card fade-in">
+            <div id="error-box" class="alert alert-danger"></div>
+            <div id="success-box" class="alert alert-success"></div>
+            <form id="booking-form" novalidate>
+
+                <div class="form-group">
+                    <label class="form-label" for="patient_name">Full Patient Name <span style="color:var(--accent-color);">*</span></label>
+                    <input type="text" id="patient_name" name="patient_name" class="form-control" placeholder="Enter your full name" required>
+                    <div class="form-hint">Enter at least 3 letters. Arabic and English names are accepted.</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="patient_phone">Mobile Phone Number <span style="color:var(--accent-color);">*</span></label>
+                    <input type="tel" id="patient_phone" name="patient_phone" class="form-control" placeholder="e.g. 01012345678" required>
+                    <div class="form-hint">11-digit Egyptian number starting with 010, 011, 012, or 015</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="patient_email">Email Address</label>
+                        <input type="email" id="patient_email" name="patient_email" class="form-control" placeholder="patient@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="patient_age">Patient Age</label>
+                        <input type="number" id="patient_age" name="patient_age" class="form-control" min="1" max="110" value="24">
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group">
+                        <label class="form-label">Gender:</label>
+                        <div class="form-radio-group">
+                            <label class="radio-item"><input type="radio" name="gender" value="male" checked> Male</label>
+                            <label class="radio-item"><input type="radio" name="gender" value="female"> Female</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Preferred Shift:</label>
+                        <div class="form-radio-group">
+                            <label class="radio-item"><input type="radio" name="shift" value="morning" checked> Morning</label>
+                            <label class="radio-item"><input type="radio" name="shift" value="evening"> Evening</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="specialty-select">Dental Specialty <span style="color:var(--accent-color);">*</span></label>
+                    <select id="specialty-select" name="specialty_id" class="form-control" required>
+                        <option value="">-- Choose Specialty First --</option>
+                    </select>
+                    <div class="form-hint">Choose the department related to your dental problem.</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="doctor-select">Attending Dentist <span style="color:var(--accent-color);">*</span></label>
+                    <select id="doctor-select" name="doctor_id" class="form-control" disabled required>
+                        <option value="">-- Select Specialty First --</option>
+                    </select>
+                    <div class="form-hint">Dentists will appear after you choose a department.</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="appointment_date">Appointment Date <span style="color:var(--accent-color);">*</span></label>
+                        <input type="date" id="appointment_date" name="appointment_date" class="form-control" required disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="appointment_time">Appointment Time <span style="color:var(--accent-color);">*</span></label>
+                        <input type="time" id="appointment_time" name="appointment_time" class="form-control" required disabled>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <label class="form-label" for="pain_range">Pain Level (1–10):</label>
+                        <span id="pain-output" style="font-weight:bold;color:var(--primary-color);">4 / 10</span>
+                    </div>
+                    <input type="range" id="pain_range" name="pain_level" min="1" max="10" value="4" class="form-control" style="cursor:pointer;">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Additional Services &amp; Insurance:</label>
+                    <div class="form-checkbox-group">
+                        <label class="checkbox-item"><input type="checkbox" id="check-insurance" name="has_insurance"> Health Insurance (20% Discount)</label>
+                        <label class="checkbox-item"><input type="checkbox" id="check-ecg" name="extra_xray" value="100"> Panoramic X-Ray (+100 EGP)</label>
+                        <label class="checkbox-item"><input type="checkbox" id="check-sugar" name="extra_cleaning" value="150"> Scaling &amp; Polishing (+150 EGP)</label>
+                    </div>
+                </div>
+
+                <div class="fee-calculator-box">
+                    <div>
+                        <div style="font-size:0.88rem;color:var(--text-secondary);">Estimated Total Fee:</div>
+                        <div style="font-size:0.8rem;color:var(--text-secondary);">Doctor fee + add-ons with any discount applied</div>
+                    </div>
+                    <div id="fee-display" class="fee-total">0 EGP</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="notes">Symptoms / Complaint:</label>
+                    <textarea id="notes" name="notes" rows="3" class="form-control" placeholder="Describe your symptoms..."></textarea>
+                </div>
+
+                <button type="submit" id="btn-submit-booking" class="btn btn-primary" style="width:100%;padding:14px;font-size:1.1rem;">
+                    Confirm &amp; Submit Dental Booking 🦷
+                </button>
+            </form>
+        </div>
+    </main>
+    <audio id="alert-sound" preload="auto">
+        <source src="media/alert.ogg" type="audio/ogg">
+        <source src="media/alert.wav" type="audio/wav">
+    </audio>
+    <footer class="footer-main">
+        <div class="footer-bottom">All rights reserved &copy; 2026 CareDental Clinic • CS 210 Web Programming</div>
+    </footer>
+</section>
+
+<section id="sec-appointments" class="page-section page-section--appointments" style="display:none;">
+    <main class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:16px;">
+            <div>
+                <h1 style="font-size:2rem;color:var(--primary-color);">Patient Appointments</h1>
+                <p style="color:var(--text-secondary);">View and cancel dental appointments with confirm() dialogs.</p>
+            </div>
+            <button id="btn-refresh-appointments" class="btn btn-outline">🔄 Refresh</button>
+        </div>
+        <div id="status-alert" class="alert alert-success"></div>
+        <div class="table-responsive">
+            <table class="schedule-table" id="appointments-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Patient</th><th>Phone</th>
+                        <th>Dentist &amp; Room</th><th>Specialty</th>
+                        <th>Date</th><th>Time</th><th>Status</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="appointments-list-body">
+                    <tr><td colspan="9">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <footer class="footer-main">
+        <div class="footer-bottom">All rights reserved &copy; 2026 CareDental Clinic • CS 210 Web Programming</div>
+    </footer>
+</section>
+
+<section id="sec-about" class="page-section page-section--about" style="display:none;">
+    <main class="container">
+        <div style="text-align:center;margin-bottom:30px;">
+            <h1 style="font-size:2.2rem;color:var(--primary-color);">About CareDental</h1>
+            <p style="color:var(--text-secondary);max-width:650px;margin:0 auto;">Our clinical vision and specialized dental terminology.</p>
+        </div>
+        <section class="about-vision-section" style="background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:36px;margin-bottom:40px;">
+            <h2 style="color:var(--primary-color);margin-bottom:16px;">Our Clinical Vision</h2>
+            <div class="multi-column-text">
+                CareDental was founded to deliver world-class dental healthcare using the latest digital technologies, 3D intraoral imaging, and painless microscopic interventions. We believe that visiting the dentist should be an anxiety-free, comfortable, and positive experience. Our clinical suites feature gentle computerized anesthesia and precision dental laser systems that accelerate healing with minimal discomfort.
+
+                We uphold strict medical-grade Class B autoclaving sterilization protocols to safeguard patient safety and infection control. Each consultation room is connected to digital chairside displays, empowering patients to review their treatment plans alongside our senior dental consultants, ensuring transparency and aesthetic perfection every step of the way.
+            </div>
+        
+            <figure class="about-clinic-image">
+                <img src="https://www.smileinndentalclinics.com/premium_interior.png"
+                     alt="Bright, modern dental clinic treatment room" loading="lazy">
+                <figcaption>A clean and welcoming clinical environment</figcaption>
+            </figure>
+</section>
+        <section>
+            <h2 style="color:var(--primary-color);margin-bottom:20px;">Dental Glossary</h2>
+            <dl class="medical-dl">
+                <dt>Orthodontics &amp; Dentofacial Orthopedics</dt>
+                <dd>The specialty focused on diagnosing and correcting misaligned teeth and jaw irregularities using metal brackets or clear aligners.</dd>
+                <dt>Dental Implants</dt>
+                <dd>Biocompatible titanium posts placed into the jawbone to replace missing tooth roots and anchor natural-looking crowns permanently.</dd>
+                <dt>Endodontics &amp; Root Canal Therapy</dt>
+                <dd>Treatment of the dental pulp. Infected tissues are cleaned, disinfected, and hermetically sealed inside the root canal.</dd>
+                <dt>Porcelain Veneers &amp; Hollywood Smile</dt>
+                <dd>Ultra-thin ceramic shells bonded to the front surfaces of teeth to enhance shape, color, and overall smile aesthetics.</dd>
+                <dt>Ultrasonic Scaling &amp; Polishing</dt>
+                <dd>A preventive procedure using ultrasonic vibrations to remove tartar, calculus, and stains from tooth enamel and gum margins.</dd>
+                <dt>Pediatric Dentistry</dt>
+                <dd>Preventative and therapeutic oral healthcare for children, including fluoride varnishes and space maintainers.</dd>
+            </dl>
+        </section>
+    </main>
+    <footer class="footer-main">
+        <div class="footer-bottom">All rights reserved &copy; 2026 CareDental Clinic • CS 210 Web Programming</div>
+    </footer>
+</section>
+
+<section id="sec-contact" class="page-section page-section--contact" style="display:none;">
+    <main class="container">
+        <div style="text-align:center;margin-bottom:30px;">
+            <h1 style="font-size:2.2rem;color:var(--primary-color);">Contact CareDental</h1>
+            <p style="color:var(--text-secondary);max-width:650px;margin:0 auto;">Form fields use onfocus &amp; onblur events.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;">
+            <div class="card">
+                <h2 style="color:var(--primary-color);margin-bottom:20px;">Clinic Information</h2>
+                <div style="margin-bottom:16px;"><strong>🏢 Address:</strong><p style="color:var(--text-secondary);">El-Nasr St, Doctors Tower, 3rd Floor, Maadi, Cairo</p></div>
+                <div style="margin-bottom:16px;"><strong>📞 Phone:</strong><p style="color:var(--text-secondary);">+20 10 1234 5678 / +20 2 2750 1111</p></div>
+                <div style="margin-bottom:16px;"><strong>✉️ Email:</strong><p style="color:var(--text-secondary);">contact@caredental-cs210.edu.eg</p></div>
+                <div style="margin-bottom:16px;"><strong>⏰ Hours:</strong><p style="color:var(--text-secondary);">Sat–Thu: 10 AM–10 PM | Fri: 2 PM–9 PM</p></div>
+            </div>
+            <div class="card">
+                <div id="contact-alert" class="alert"></div>
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="contact_name">Your Name <span style="color:var(--accent-color);">*</span></label>
+                        <input type="text" id="contact_name" class="form-control" placeholder="Enter your full name"
+                               onfocus="this.style.borderColor='var(--primary-color)';this.style.backgroundColor='rgba(2,132,199,0.05)';"
+                               onblur="this.style.borderColor='var(--border-color)';this.style.backgroundColor='var(--card-bg)';" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact_email">Email Address <span style="color:var(--accent-color);">*</span></label>
+                        <input type="email" id="contact_email" class="form-control" placeholder="name@domain.com"
+                               onfocus="this.style.borderColor='var(--primary-color)';this.style.backgroundColor='rgba(2,132,199,0.05)';"
+                               onblur="this.style.borderColor='var(--border-color)';this.style.backgroundColor='var(--card-bg)';" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact_phone">Phone Number</label>
+                        <input type="tel" id="contact_phone" class="form-control" placeholder="010XXXXXXXX"
+                               onfocus="this.style.borderColor='var(--primary-color)';this.style.backgroundColor='rgba(2,132,199,0.05)';"
+                               onblur="this.style.borderColor='var(--border-color)';this.style.backgroundColor='var(--card-bg)';">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact_message">Message <span style="color:var(--accent-color);">*</span></label>
+                        <textarea id="contact_message" rows="4" class="form-control" placeholder="Ask about our services..."
+                                  onfocus="this.style.borderColor='var(--primary-color)';this.style.backgroundColor='rgba(2,132,199,0.05)';"
+                                  onblur="this.style.borderColor='var(--border-color)';this.style.backgroundColor='var(--card-bg)';" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Send Message ✉️</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer class="footer-main">
+        <div class="footer-bottom">All rights reserved &copy; 2026 CareDental Clinic • CS 210 Web Programming</div>
+    </footer>
+</section>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
